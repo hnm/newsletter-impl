@@ -83,7 +83,7 @@ class NewsletterCiArticle extends NewsletterCi {
 	/**
 	 * @param File $fileImage
 	 */
-	public function setFileImage(File $fileImage = null) {
+	public function setFileImage(?File $fileImage = null) {
 		$this->fileImage = $fileImage;
 	}
 

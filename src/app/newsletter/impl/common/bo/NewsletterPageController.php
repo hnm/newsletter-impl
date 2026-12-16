@@ -33,7 +33,7 @@ class NewsletterPageController extends PageController {
 		$this->recipientCategories = $recipientCategories;
 	}
 
-	public function newsletterPage(CommonNewsletterSetuper $cns, NewsletterController $nsc, array $params = null) {
+	public function newsletterPage(CommonNewsletterSetuper $cns, NewsletterController $nsc, ?array $params = null) {
 		$cns->setup();
 		$nsc->setRecipientCategories($this->recipientCategories->getArrayCopy());
 		$this->delegate($nsc);

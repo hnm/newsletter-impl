@@ -8,7 +8,7 @@ use newsletter\impl\common\model\CommonNewsletterSetuper;
 class CommonTemplateController extends ControllerAdapter {
 	
 	public function index(CommonNewsletterSetuper $setuper, TemplateController $templateController, 
-			array $delegateParams = null) {
+			?array $delegateParams = null) {
 		$setuper->setup();
 		$this->delegate($templateController);
 	}
