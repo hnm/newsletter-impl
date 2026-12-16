@@ -23,11 +23,11 @@ class CommonNewsletterHtmlBuilder {
 		$this->styleCollection = $newsletterState->getTemplateStyleCollection();
 	}
 	
-	public function getAttrs(array $attrs = null) {
+	public function getAttrs(?array $attrs = null) {
 		return new Raw(HtmlElement::buildAttrsHtml($attrs));
 	}
 	
-	public function attrs(array $attrs = null) {
+	public function attrs(?array $attrs = null) {
 		$this->view->out($this->getAttrs($attrs));
 	}
 	
@@ -38,7 +38,7 @@ class CommonNewsletterHtmlBuilder {
 		return $this->styleCollection;
 	}
 	
-	public function getBodyAttrs(array $attrs = null) {
+	public function getBodyAttrs(?array $attrs = null) {
 		$attrs['width'] = '100%';
 		$attrs['style'] = 'margin: 0; mso-line-height-rule: exactly;';
 		if (!isset($attrs['bgcolor'])) {
@@ -47,32 +47,32 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function bodyAttrs(array $attrs = null) {
+	public function bodyAttrs(?array $attrs = null) {
 		$this->view->out($this->getBodyAttrs($attrs));
 	}
 	
-	public function getCenterAttrs(array $attrs = null) {
+	public function getCenterAttrs(?array $attrs = null) {
 		$attrs['style'] = 'width: 100%; background: ' . $this->styleCollection->getBodyBackgroundColor() 
 				. '; text-align: left;';
 		return $this->getAttrs($attrs);
 	}
 	
-	public function centerAttrs(array $attrs = null) {
+	public function centerAttrs(?array $attrs = null) {
 		$this->view->out($this->getCenterAttrs($attrs));
 	}
 	
-	public function getEmailContainerAttrs(array $attrs = null) {
+	public function getEmailContainerAttrs(?array $attrs = null) {
 		$attrs['style'] = 'max-width: ' . self::EMAIL_WIDTH . 'px; margin: auto;';
 		$attrs['class'] = 'email-container';
 		
 		return $this->getAttrs($attrs);
 	}
 	
-	public function emailContainerAttrs(array $attrs = null) {
+	public function emailContainerAttrs(?array $attrs = null) {
 		$this->view->out($this->getEmailContainerAttrs($attrs));
 	}
 	
-	public function getTableAttrs(array $attrs = null) {
+	public function getTableAttrs(?array $attrs = null) {
 		if (!isset($attrs['cellspacing'])) {
 			$attrs['cellspacing'] = 0;
 		}
@@ -89,22 +89,22 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function tableAttrs(array $attrs = null) {
+	public function tableAttrs(?array $attrs = null) {
 		$this->view->out($this->getTableAttrs($attrs));
 	}
 	
-	public function getPresentationTableAttrs(array $attrs = null) {
+	public function getPresentationTableAttrs(?array $attrs = null) {
 		$attrs['role'] = 'presentation';
 		$attrs['aria-hidden'] = 'true';
 		
 		return $this->getTableAttrs($attrs);
 	}
 	
-	public function presentationTableAttrs(array $attrs = null) {
+	public function presentationTableAttrs(?array $attrs = null) {
 		$this->view->out($this->getPresentationTableAttrs($attrs));
 	}
 	
-	public function getTextCellAttrs(array $attrs = null, array $style = null) {
+	public function getTextCellAttrs(?array $attrs = null, ?array $style = null) {
 		$style = $this->getTextStyle($style);
 		
 		$styleParts = array();
@@ -116,12 +116,12 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function textCellAttrs(array $attrs = null, array $style = null) {
+	public function textCellAttrs(?array $attrs = null, ?array $style = null) {
 		$this->view->out($this->getTextCellAttrs($attrs, $style));
 	}
 	
 	
-	public function getLinkAttrs(array $attrs = null, array $style = null) {
+	public function getLinkAttrs(?array $attrs = null, ?array $style = null) {
 		$style = $this->getLinkStyle($style);
 		
 		$styleParts = array();
@@ -133,7 +133,7 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function getHeadingsAttrs(array $attrs = null, array $style = null) {
+	public function getHeadingsAttrs(?array $attrs = null, ?array $style = null) {
 		$style = $this->getTextHeadingsStyle($style);
 		
 		$styleParts = array();
@@ -145,11 +145,11 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function headingsAttrs(array $attrs = null, array $style = null) {
+	public function headingsAttrs(?array $attrs = null, ?array $style = null) {
 		$this->view->out($this->getHeadingsAttrs($attrs, $style));
 	}
 	
-	public function getButtonLinkStyleAttrs(array $attrs = null, array $style = null) {
+	public function getButtonLinkStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$style = $this->getButtonLinkStyle($style);
 		
 		$styleParts = array();
@@ -161,25 +161,25 @@ class CommonNewsletterHtmlBuilder {
 		return $this->getAttrs($attrs);
 	}
 	
-	public function buttonLinkStyleAttrs(array $attrs = null, array $style = null) {
+	public function buttonLinkStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$this->view->out($this->getButtonLinkStyleAttrs($attrs, $style));
 	}
 	
-	public function getImageStyleAttrs(array $attrs = null, array $style = null) {
+	public function getImageStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$attrs = $this->getImageStyleAttrsArray($attrs, $style);
 		return $this->getAttrs($attrs);
 	}
 	
-	public function imageStyleAttrs(array $attrs = null, array $style = null) {
+	public function imageStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$this->view->out($this->getImageStyleAttrs($attrs, $style));
 	}
 
-	public function getFluidImageStyleAttrs(array $attrs = null, array $style = null) {
+	public function getFluidImageStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$attrs = $this->getFluidImageStyleAttrsArray($attrs, $style);
 		return $this->getAttrs($attrs);
 	}
 	
-	public function imageFluidStyleAttrs(array $attrs = null, array $style = null) {
+	public function imageFluidStyleAttrs(?array $attrs = null, ?array $style = null) {
 		$this->view->out($this->getFluidImageStyleAttrs($attrs, $style));
 	}
 	
@@ -187,7 +187,7 @@ class CommonNewsletterHtmlBuilder {
 	 * Methods that return a style array 
 	 */
 	
-	public function getImageStyleAttrsArray(array $attrs = null, array $style = null) {
+	public function getImageStyleAttrsArray(?array $attrs = null, ?array $style = null) {
 		if (!isset($attrs['arria-hidden'])) {
 			$attrs['aria-hidden'] = 'true';
 		}
@@ -212,7 +212,7 @@ class CommonNewsletterHtmlBuilder {
 		return $attrs;
 	}
 		
-	public function getFluidImageStyleAttrsArray(array $attrs = null, array $style = null) {
+	public function getFluidImageStyleAttrsArray(?array $attrs = null, ?array $style = null) {
 		if (!isset($attrs['width'])) {
 			$attrs['width'] = self::EMAIL_WIDTH;
 		}
@@ -247,7 +247,7 @@ class CommonNewsletterHtmlBuilder {
 	 */
 	
 	
-	protected function getFluidImageStyle(array $style = null) {
+	protected function getFluidImageStyle(?array $style = null) {
 		// get basic styles for image
 		$style = $this->getImageStyle($style);
 		
@@ -260,7 +260,7 @@ class CommonNewsletterHtmlBuilder {
 		return $style;
 	}
 	
-	protected function getImageStyle(array $style = null) {
+	protected function getImageStyle(?array $style = null) {
 		$style = $this->getTextStyle($style);
 		if (!isset($style['height'])) {
 			$style['height'] = 'auto';
@@ -273,7 +273,7 @@ class CommonNewsletterHtmlBuilder {
 		return $style;
 	}
 	
-	protected function getLinkStyle(array $style = null) {
+	protected function getLinkStyle(?array $style = null) {
 		if (!isset($style['color'])) {
 			$style['color'] = $this->styleCollection->getPrimaryColor();
 		}
@@ -282,7 +282,7 @@ class CommonNewsletterHtmlBuilder {
 	}
 	
 	
-	protected function getButtonLinkStyle(array $style = null) {
+	protected function getButtonLinkStyle(?array $style = null) {
 		if (!isset($style['font-size'])) {
 			$style['font-size'] = $this->styleCollection->getButtonFontPixelSize() . 'px';
 		}
@@ -313,7 +313,7 @@ class CommonNewsletterHtmlBuilder {
 	}
 	
 	
-	protected function getTextStyle(array $style = null) {
+	protected function getTextStyle(?array $style = null) {
 		if (!isset($style['font-family'])) {
 			$style['font-family'] = $this->styleCollection->getBaseFontFamily();
 		}
@@ -330,7 +330,7 @@ class CommonNewsletterHtmlBuilder {
 		return $style;
 	}
 		
-	protected function getTextHeadingsStyle(array $style = null) {
+	protected function getTextHeadingsStyle(?array $style = null) {
 		if (!isset($style['font-family'])) {
 			$style['font-family'] = $this->styleCollection->getHeadingsFontFamily();
 		}
